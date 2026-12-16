@@ -25,3 +25,8 @@ Settings, GitHub on each computer that should save there.
 ## College kit fonts
 
 The locked branding can carry fonts. They sit in a `brandfonts` folder next to `branding.json`, each file locked with the same passphrase. Staff only download a font the first time they use it. To add fonts: unlock the branding, add the fonts in Settings > Your fonts, then in Settings > College brand make a new pack and tick "Also lock in my added fonts". Unzip the result next to index.html and keep the older brandfonts files.
+
+## App icon and installing
+- `icons/` holds the site icon, app icons and the link preview picture (`social.jpg`).
+- `manifest.webmanifest` lets staff install FreePub as an app (Settings > General > Install FreePub as an app). Once installed, .pub and PDF files can be opened from File Explorer with "Open with → FreePub".
+- The link preview picture address in `index.html` points at https://lwr-dev.github.io/FreePub/. Change it if the site moves.
