@@ -2,8 +2,8 @@ pubreader.js / pubreader.wasm / pubreader-js.js
 
 Reads Microsoft Publisher (.pub) files. Built with Emscripten from:
 - libmspub (https://git.libreoffice.org/libmspub), Mozilla Public License 2.0.
-  Form Studio change: metadata errors no longer stop a file opening.
-  The change is in libmspub-formstudio.patch next to this file.
+  FreePub changes: metadata errors no longer stop a file opening; table cell shading and borders are read.
+  The changes are in libmspub-formstudio.patch and libmspub-freepub-tables.patch next to this file.
 - librevenge 0.0.5 (https://sourceforge.net/projects/libwpd/), MPL 2.0 / LGPL 2.1+.
 - ICU (Unicode licence) and zlib (zlib licence), as bundled by Emscripten.
 - tools/pub2json.cpp (Form Studio) turns the drawing events into JSON.
