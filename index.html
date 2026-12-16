@@ -1809,8 +1809,8 @@ function recolourDoc(from,to){const map={};from.forEach((c,i)=>{if(c&&to[i])map[
   const fix=it=>{for(const k of SCHK)if(it[k]&&map[String(it[k]).toLowerCase()]){it[k]=m(it[k]);n++}if(it.fmt)it.fmt=it.fmt.map(([a,b,o])=>[a,b,{...o,...(o.c?{c:m(o.c)}:{}),...(o.hl?{hl:m(o.hl)}:{})}]);if(it.cf)for(const k in it.cf)it.cf[k]=m(it.cf[k])};
   for(const p of doc.pages)p.items.forEach(fix);for(const M of allM())M.items.forEach(fix);if(doc.border?.color)doc.border.color=m(doc.border.color);for(const st of doc.styles||[])if(st.color)st.color=m(st.color);if(doc.pbg)doc.pbg=m(doc.pbg);return n}
 /* ---------- open Microsoft Publisher (.pub) files ---------- */
-let PUBR=null;
-async function pubReader(){if(PUBR)return PUBR;try{await loadScript('lib/pubreader.js');PUBR=await PubReader()}catch(e){console.warn('wasm reader failed, using JS reader',e);try{delete window.PubReader}catch(_){}await loadScript('lib/pubreader-js.js');PUBR=await PubReader()}return PUBR}
+let PUBR=null;const PUBV='20261216b';
+async function pubReader(){if(PUBR)return PUBR;const o={locateFile:p=>'lib/'+p+'?v='+PUBV};try{await loadScript('lib/pubreader.js?v='+PUBV);PUBR=await PubReader(o)}catch(e){console.warn('wasm reader failed, using JS reader',e);try{delete window.PubReader}catch(_){}await loadScript('lib/pubreader-js.js?v='+PUBV);PUBR=await PubReader(o)}return PUBR}
 async function pubEvents(buf){const M=await pubReader(),u=new Uint8Array(buf),p=M._malloc(u.length);M.HEAPU8.set(u,p);let s;try{s=M.UTF8ToString(M._pub_to_json(p,u.length))}finally{M._free(p)}const j=JSON.parse(s);if(j.error)throw new Error(j.error);return j}
 const pu=v=>{if(v==null)return 0;const m=String(v).match(/^(-?[\d.]+)\s*(in|pt|cm|mm|px|%)?$/);if(!m)return 0;const n=+m[1];return{in:n*72,pt:n,cm:n*72/2.54,mm:n*72/25.4,px:n*.75,'%':n}[m[2]||'in']??n};
 const ptsOf=v=>(Array.isArray(v)?v:[]).map(q=>[pu(q['svg:x']),pu(q['svg:y'])]);
