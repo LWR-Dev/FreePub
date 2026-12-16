@@ -1,0 +1,13 @@
+diff --git a/src/lib/MSPUBParser.cpp b/src/lib/MSPUBParser.cpp
+index 19a2af7..4b23019 100644
+--- a/src/lib/MSPUBParser.cpp
++++ b/src/lib/MSPUBParser.cpp
+@@ -256,7 +256,7 @@ bool MSPUBParser::parse()
+   if (!m_input->isStructured())
+     return false;
+   // No check: metadata are not important enough to fail if they can't be parsed
+-  parseMetaData();
++  try { parseMetaData(); } catch (...) { MSPUB_DEBUG_MSG(("Metadata could not be read, skipping\n")); }
+   std::unique_ptr<librevenge::RVNGInputStream> quill(m_input->getSubStreamByName("Quill/QuillSub/CONTENTS"));
+   if (!quill)
+   {

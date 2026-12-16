@@ -1,0 +1,6 @@
+Fonts in this folder come from Google Fonts (via the @expo-google-fonts npm packages),
+re-saved with fonttools (hinting removed) for smaller files.
+Arimo, Tinos, Cousine, Roboto: Apache License 2.0.
+All other families: SIL Open Font License 1.1.
+All are free to use, embed in PDFs and redistribute.
+DejaVu Sans (symbols): Bitstream Vera / DejaVu free licence (https://dejavu-fonts.github.io/License.html); subset to symbols and Latin.
