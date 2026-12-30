@@ -1,21 +1,18 @@
 # FreePub
 
-A web app for designing and filling forms, in the style of Microsoft Publisher.
-It runs fully in the browser. There is no server and no build step.
+A free web app for designing, filling and printing forms and publications, in the style of Microsoft Publisher.
 
-- Open old Publisher (.pub) files, edit them, and save as fillable PDFs.
-- Everything is saved on the computer that is using it (browser storage).
+**[Open FreePub](https://lwr-dev.github.io/FreePub/)**
 
-## Publish on GitHub Pages
-See `DEPLOY.md`. In short: upload `index.html`, `sw.js`, `manifest.webmanifest`, `app/`, `lib/`, `fonts/` and `icons/`
-(plus `config.json` if you made one) to the root of a repository, then turn on Settings > Pages > Deploy from a branch > `main` / `(root)`.
+- Opens old Publisher (.pub) files so you can edit them.
+- Saves fillable PDFs.
+- Runs in your browser. Nothing to install.
+- Your work is kept in your own browser, on your own computer.
 
-## Do not upload
-- A branding pack with a short passphrase. Anyone can download it and try passphrases for ever. See `DEPLOY.md`.
-- Saved publications, filled-in forms or lists of people.
-- Microsoft font files (each computer adds them in Settings > Fonts).
-- Any GitHub token, or a `config.json` that contains one.
+FreePub is not made by or linked to Microsoft.
 
-## Third-party parts
-See the `LICENSE-*` files in `lib/` and `fonts/LICENSE.txt`. The Publisher reader is
-libmspub (MPL 2.0) built to WebAssembly. Its build source and patch are in `tools/` and `lib/`.
+## Host your own copy
+See [DEPLOY.md](DEPLOY.md).
+
+## Credits
+Licences are in the `LICENSE-*` files in `lib/` and in `fonts/LICENSE.txt`. The Publisher reader is libmspub (MPL 2.0) built to WebAssembly. Its build source and patch are in `tools/` and `lib/`.
