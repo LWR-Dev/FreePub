@@ -1,0 +1,175 @@
+--- a/src/lib/MSPUBParser.cpp
++++ b/src/lib/MSPUBParser.cpp
+@@ -1433,10 +1433,10 @@
+         switch (listSubInfo.id)
+         {
+         case PARAGRAPH_LIST_NUMBERING_TYPE:
+-          numberingType = readNumberingType(info.data);
++          numberingType = readNumberingType(listSubInfo.data);
+           break;
+         case PARAGRAPH_LIST_BULLET_CHAR:
+-          bulletChar = info.data;
++          bulletChar = listSubInfo.data;
+           break;
+         default:
+           break;
+@@ -1714,6 +1714,39 @@
+     isGroupLeader = shapeFlags & SF_GROUP;
+   }
+   input->seek(sp.contentsOffset, librevenge::RVNG_SEEK_SET);
++  {
++    // FreePub: Publisher keeps table cell shading and borders as extra Escher shapes
++    // with no client data; their anchor holds a small block list that names the table.
++    EscherContainerInfo fpData, fpAnchor;
++    const bool fpHasData = findEscherContainer(input, sp, fpData, OFFICE_ART_CLIENT_DATA);
++    input->seek(sp.contentsOffset, librevenge::RVNG_SEEK_SET);
++    if (!fpHasData && findEscherContainer(input, sp, fpAnchor, OFFICE_ART_CLIENT_ANCHOR) && fpAnchor.contentsLength >= 4 && fpAnchor.contentsLength < 256)
++    {
++      input->seek(fpAnchor.contentsOffset, librevenge::RVNG_SEEK_SET);
++      const unsigned long fpLen = readU32(input);
++      const unsigned long fpEnd = fpAnchor.contentsOffset + std::min<unsigned long>(fpLen, fpAnchor.contentsLength);
++      std::map<unsigned, unsigned> fpKv;
++      while (input->tell() + 2 <= fpEnd)
++      {
++        const unsigned id = readU8(input), t = readU8(input);
++        unsigned v = 0;
++        if ((t == 0x20 || t == 0x68) && input->tell() + 4 <= fpEnd) v = readU32(input);
++        else if (t == 0x10 && input->tell() + 2 <= fpEnd) v = readU16(input);
++        else break;
++        fpKv[id] = v;
++      }
++      if (fpKv.count(2))
++      {
++        std::map<unsigned short, unsigned> fpOpt;
++        input->seek(sp.contentsOffset, librevenge::RVNG_SEEK_SET);
++        EscherContainerInfo fpFopt;
++        if (findEscherContainer(input, sp, fpFopt, OFFICE_ART_FOPT))
++          fpOpt = extractFOPTValues(input, fpFopt).m_scalarValues;
++        m_collector->addTableStyleRecord(fpKv[2], fpKv, fpOpt);
++      }
++    }
++  }
++  input->seek(sp.contentsOffset, librevenge::RVNG_SEEK_SET);
+   if (findEscherContainer(input, sp, cData, OFFICE_ART_CLIENT_DATA))
+   {
+     std::map<unsigned short, unsigned> dataValues = extractEscherValues(input, cData);
+--- a/src/lib/MSPUBCollector.cpp
++++ b/src/lib/MSPUBCollector.cpp
+@@ -1,3 +1,5 @@
++#include <limits>
++#include <cstdio>
+ /* -*- Mode: C++; tab-width: 2; indent-tabs-mode: nil; c-basic-offset: 2 -*- */
+ /*
+  * This file is part of the libmspub project.
+@@ -414,6 +416,11 @@
+   m_shapeInfosBySeqNum[seqNum].m_endArrow = arrow;
+ }
+ 
++void MSPUBCollector::addTableStyleRecord(unsigned tableSeqNum, const std::map<unsigned, unsigned> &anchor, const std::map<unsigned short, unsigned> &fopt)
++{
++  m_shapeInfosBySeqNum[tableSeqNum].m_fpTableStyles.push_back(std::make_pair(anchor, fopt));
++}
++
+ void MSPUBCollector::setShapeTableInfo(unsigned seqNum,
+                                        const TableInfo &ti)
+ {
+@@ -1138,6 +1145,47 @@
+         columnWidths.append(columnWidth);
+       }
+       props.insert("librevenge:table-columns", columnWidths);
++      {
++        // FreePub: pass cell shading and border segments on as one string
++        // F,cell,rrggbb,on   or   L,dir,r0,c0,r1,c1,rrggbb,widthEmu,on
++        if (!info.m_fpTableStyles.empty())
++        {
++          std::string out;
++          for (const auto &rec : info.m_fpTableStyles)
++          {
++            const std::map<unsigned, unsigned> &a = rec.first;
++            const std::map<unsigned short, unsigned> &f = rec.second;
++            auto g = [&](unsigned k) -> unsigned { auto i = a.find(k); return i == a.end() ? 0 : i->second; };
++            auto fo = f.find(0x181);
++            auto fb = f.find(0x1bf);
++            bool on = true;
++            if (fb != f.end() && (fb->second & 0x100000)) on = (fb->second & 0x10) != 0;
++            char hex[8] = "ffffff";
++            if (fo != f.end())
++            {
++              Color col = ColorReference(fo->second).getFinalColor(m_paletteColors);
++              snprintf(hex, sizeof(hex), "%02x%02x%02x", col.r, col.g, col.b);
++            }
++            char buf[96];
++            if (a.count(1))
++            {
++              auto w = f.find(0x1cb);
++              snprintf(buf, sizeof(buf), "L,%u,%u,%u,%u,%u,%s,%u,%d;", g(1), g(4), g(5), g(6), g(7), fo != f.end() ? hex : "000000", w != f.end() ? w->second : 9525u, on ? 1 : 0);
++            }
++            else
++            {
++              // the cell number counts Publisher's own cell list, which is not always row by row
++              const std::vector<CellInfo> &cl = get(info.m_tableInfo).m_cells;
++              const unsigned ci = g(3);
++              if (ci >= cl.size())
++                continue;
++              snprintf(buf, sizeof(buf), "F,%u,%u,%s,%d;", cl[ci].m_startRow, cl[ci].m_startColumn, hex, on ? 1 : 0);
++            }
++            out += buf;
++          }
++          props.insert("freepub:cellstyle", out.c_str());
++        }
++      }
+ 
+       m_painter->startTableObject(props);
+ 
+@@ -1149,7 +1197,14 @@
+ 
+       ParagraphToCellMap_t paraToCellMap;
+       ParagraphTexts_t paraTexts;
+-      mapTableTextToCells(text, tableCellTextEnds, getCalculatedEncoding(), paraToCellMap, paraTexts);
++      // FreePub: a table with no cell text list (often a one-cell table) keeps all its text in the first cell
++      std::vector<unsigned> fpEnds = tableCellTextEnds;
++      const bool fpOneCell = fpEnds.empty() && !text.empty();
++      if (fpOneCell)
++        fpEnds.push_back(std::numeric_limits<unsigned>::max());
++      mapTableTextToCells(text, fpEnds, getCalculatedEncoding(), paraToCellMap, paraTexts);
++      if (fpOneCell && paraToCellMap.empty() && paraTexts.size() == text.size())
++        paraToCellMap.push_back(std::make_pair(0u, unsigned(text.size() - 1)));
+ 
+       for (unsigned row = 0; row != tableLayout.shape()[0]; ++row)
+       {
+@@ -1569,6 +1624,15 @@
+   ParagraphStyle _nothing;
+   const ParagraphStyle &defaultStyle = bool(defaultParaStyleIndex) && defaultParaStyleIndex.get() < m_defaultParaStyles.size() ? m_defaultParaStyles[defaultParaStyleIndex.get()] : _nothing;
+   librevenge::RVNGPropertyList ret;
++  // FreePub: say which paragraphs are bulleted or numbered (libmspub reads this but never passed it on)
++  const boost::optional<ListInfo> &fpList = style.m_listInfo ? style.m_listInfo : defaultStyle.m_listInfo;
++  if (fpList)
++  {
++    if (fpList.get().m_listType == UNORDERED && fpList.get().m_bulletChar)
++      ret.insert("freepub:bullet", int(fpList.get().m_bulletChar.get()));
++    else
++      ret.insert("freepub:numbered", 1);
++  }
+   Alignment align = style.m_align.get_value_or(
+                       defaultStyle.m_align.get_value_or(LEFT));
+   switch (align)
+--- a/src/lib/MSPUBCollector.h
++++ b/src/lib/MSPUBCollector.h
+@@ -73,6 +73,7 @@
+   void setShapePictureBrightness(unsigned seqNum, int brightness);
+   void setShapePictureContrast(unsigned seqNum, int contrast);
+   void setShapeTableInfo(unsigned seqNum, const TableInfo &ti);
++  void addTableStyleRecord(unsigned tableSeqNum, const std::map<unsigned, unsigned> &anchor, const std::map<unsigned short, unsigned> &fopt);
+   void setShapeBorderImageId(unsigned seqNum, unsigned borderImageId);
+   void setShapeCoordinatesInEmu(unsigned seqNum, int xs, int ys, int xe, int ye);
+   void setShapeImgIndex(unsigned seqNum, unsigned index);
+--- a/src/lib/ShapeInfo.h
++++ b/src/lib/ShapeInfo.h
+@@ -56,6 +56,7 @@
+   boost::optional<ColorReference> m_lineBackColor;
+   boost::optional<Dash> m_dash;
+   boost::optional<TableInfo> m_tableInfo;
++  std::vector<std::pair<std::map<unsigned, unsigned>, std::map<unsigned short, unsigned> > > m_fpTableStyles;
+   boost::optional<unsigned> m_numColumns;
+   unsigned m_columnSpacing;
+   boost::optional<Arrow> m_beginArrow;

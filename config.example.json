@@ -1,0 +1,14 @@
+{
+  "brand": {
+    "name": "Your college",
+    "primary": "#00704f",
+    "secondary": "#7a1f3d",
+    "accent": "#c9a227",
+    "light": "#dff5ea",
+    "headFont": "Carlito",
+    "bodyFont": "Arimo"
+  },
+  "github": { "owner": "your-org", "repo": "publications", "branch": "main", "folder": "publications" },
+  "report": { "repo": "your-org/freepub", "email": "it-support@example.org" },
+  "fonts": []
+}
