@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Y9+vqsZp6o80ejwe3ajYsnnSPTTTVMnutyooCxWL+lw=' 'sha256-QP5INqFCDnq6Am3XUqKgA0dODl9kPZ+d5m9PfmtqPTc='; script-src-attr 'none'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'none'; connect-src 'self' https://api.github.com data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreePub</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00704f"><meta name="freepub-version" content="1.629.0"><meta name="description" content="FreePub: design and fill printable forms in your web browser. Opens old Publisher (.pub) files and saves fillable PDFs.">
+<meta property="og:type" content="website"><meta property="og:title" content="FreePub"><meta property="og:description" content="Design and fill printable forms in your web browser."><meta property="og:image" content="https://freepub.lwr.fyi/icons/social.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A browser-based page layout app for designing printable and fillable forms. Place text boxes, tables, lines, shapes, pictures and form fields freely on pages with rulers, margins, guides and snapping, then export a fillable PDF. Works like a desktop publishing program with a ribbon toolbar, page thumbnails and a format panel.">
+<link rel="stylesheet" href="app/style.css?v=1.629.0">
+</head>
+<body>
+<noscript><p class="nojs">FreePub needs JavaScript. Please turn it on in your browser, then open this page again.</p></noscript>
+<div id="boot" role="status"><b>FreePub</b><span>Opening. The first time can take a little longer.</span></div>
+<div class="top" role="banner"><b role="heading" aria-level="1">FreePub</b><span class="qat"><button data-act="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button><button data-act="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 5 5-5 5"/><path d="M20 10H10a5 5 0 0 0 0 10h3"/></svg></button><button data-act="undomenu" title="See what you can undo and go back several steps at once" aria-label="Undo list">▾</button></span><button class="tver" id="top-ver" data-act="whatsnew" title="What's new: changelog"></button><input id="docname" aria-label="Document name" value="Untitled form"><span class="saved" id="saved"></span><span class="sp"></span><div class="tsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="tsq" type="search" placeholder="Search for tools (Alt+Q)" aria-label="Search for tools" autocomplete="off"><div id="tsres" hidden></div></div><button class="gear" data-act="settings" title="Settings: dark mode, your colours, fonts, GitHub, report a problem" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915 M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z"/></svg></button><button class="fill" data-act="fill" title="Type answers into the form, then save a filled-in copy">Fill in</button><button data-act="save" title="Save a copy to your computer (a PDF that opens here again for editing)">Save</button><button data-act="print" title="Make a PDF ready to print">Print</button></div>
+<div class="tabs" id="tabs"></div>
+<div class="rib" id="rib" role="region" aria-label="Tools"></div>
+<main>
+<nav class="thumbs" id="thumbs" aria-label="Pages"></nav>
+<div class="wsw"><div class="corner" id="rtab" title="Tab type for clicks on the ruler: left. Click to change" data-act="rtabcycle">L</div><canvas class="rl" id="rt" title="Drag down to add a guide"></canvas><canvas class="rl" id="rl" title="Drag right to add a guide"></canvas>
+<div id="fillq" aria-label="Questions on this page"></div><div id="fillbar" hidden><span title="Click a box and type">Fill-in mode</span><span id="fprog" style="font-size:12px;opacity:.9"></span><button class="gh" data-act="fillnext" title="Go to the next question that still needs an answer">Next empty</button><button class="gh" data-act="fillreview" title="See all your answers in one list before you save">Check answers</button><button data-act="fillsave" title="Save the form with your answers in it">Save</button><button class="gh" data-act="fillpage" id="fpgb" hidden>See page</button><button class="gh" data-act="fillmore" title="Locked copy, print, sample answers, clear">More ▾</button><button class="gh" data-act="fill" title="Back to editing the design">Done</button></div><div id="mbadge" hidden><span id="mbname">Editing master page: shows behind every page</span> <button data-act="master">Done</button></div><div class="ws" id="ws" tabindex="0" role="application" aria-label="Page. Press Tab to go through the objects, arrow keys to move them, Enter to edit text."><div class="pw" id="pw"><div class="page" id="pg"></div></div></div></div>
+<aside class="props" aria-label="Format and layers"><div class="ptabs"><button data-ptab="format" class="on">Format</button><button data-ptab="layers">Layers</button></div><div id="props"></div><section id="tpane" aria-label="Tool pane" hidden></section></aside>
+</main>
+<div class="status" role="contentinfo"><button id="st-page" data-act="gopage" title="Go to a page (Ctrl+G)"></button><span id="st-pos"></span><span id="st-size" title="Where the selected object is, and its size"></span><span class="sp" id="st-hint"></span><button class="stv" data-act="stspread:" id="st-one" title="One page at a time" aria-label="One page at a time"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5.5" y="1.5" width="9" height="13" rx="1"/></svg></button><button class="stv" data-act="stspread:2" id="st-two" title="Two pages side by side" aria-label="Two pages side by side"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="8" height="11" rx="1"/><rect x="10.5" y="2.5" width="8" height="11" rx="1"/></svg></button><button class="stv" data-act="zoomout" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8"/></svg></button><input type="range" id="zoom" min="25" max="400" step="5" aria-label="Zoom"><button class="stv" data-act="zoomin" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8M6 2v8"/></svg></button><button id="st-zoom" title="Pick a zoom" aria-haspopup="menu"></button></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div><div id="live" class="sronly" aria-live="polite"></div><div id="ctx" hidden role="menu"></div><div id="pop" role="region" aria-label="Choices" hidden></div>
+<input type="file" id="fimg" accept="image/*,.emf,.wmf,.emz,.wmz,.tif,.tiff,.eps,.heic,.pdf" multiple hidden><input type="file" id="ftxt" accept=".txt,.docx,.doc,.rtf,.odt,.md,.csv,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+<input type="file" id="fstyles" accept=".pdf,.freepub,application/pdf" hidden><input type="file" id="fsheet" accept=".xlsx,.xls,.xlsb,.csv,.ods,.tsv" hidden>
+<input type="file" id="fpages" accept=".pdf,.freepub,.pub,.docx,.pptx,.ppsx,.potx,.doc,.rtf,.odt,.ppt,.pps,.odp,.odg,application/pdf" hidden><input type="file" id="fcollect" accept=".pdf,.freepub,.csv,application/pdf,text/csv" multiple hidden><input type="file" id="fopen" multiple accept=".pub,.freepub,.txt,.png,.jpg,.jpeg,.webp,.gif,.bmp,.tif,.tiff,.heic,.docx,.docm,.dotx,.doc,.dot,.rtf,.odt,.ott,.fodt,.pptx,.ppsx,.potx,.ppt,.pps,.odp,.odg,.xlsx,.xls,.csv,.zip,.pdf,application/pdf,.json,application/x-mspublisher,application/vnd.ms-publisher" hidden><input type="file" id="fbg" accept=".pdf,application/pdf" hidden><input type="file" id="flist" accept=".xlsx,.xls,.csv,.ods,.txt,.tsv" hidden><div id="home" hidden></div><input type="file" id="ffont" accept=".ttf,.otf,.ttc,font/ttf,font/otf" multiple hidden><input type="file" id="fmany" accept=".pub,.docx,.doc,.rtf,.odt,.pptx,.ppsx,.potx,.ppt,.pps,.odp,.odg,.pdf,application/pdf" multiple hidden><input type="file" id="fmanyd" webkitdirectory hidden><input type="file" id="fback" accept=".zip,application/zip" hidden><div id="newver" role="status" hidden></div><datalist id="brandcols"></datalist><input type="file" id="fpack" accept=".json,.zip,application/json,application/zip" hidden><input type="file" id="fbrand" accept="image/*,.pdf,application/pdf" hidden>
+<script src="lib/pdf-lib.min.js" defer></script>
+<script src="lib/fontkit.umd.min.js" defer></script>
+<script src="lib/polygon-clipping.umd.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="lib/JsBarcode.all.min.js"></script>
+<script>/* each part says its version when it has run, so a missing or old file is noticed */
+const FPRUN={},FPBAD=skip=>[...document.querySelectorAll('script[src^="app/"]')].map(s=>s.getAttribute('src').slice(4).replace(/\.js.*/,'')).filter(n=>n!==skip&&FPRUN[n]!==document.querySelector('meta[name=freepub-version]').content);</script>
+<script src="app/01-core.js?v=1.629.0"></script>
+<script src="app/02-objects.js?v=1.629.0"></script>
+<script src="app/03-text.js?v=1.629.0"></script>
+<script src="app/04-page.js?v=1.629.0"></script>
+<script src="app/05-actions.js?v=1.629.0"></script>
+<script src="app/06-ribbon.js?v=1.629.0"></script>
+<script src="app/07-publisher.js?v=1.629.0"></script>
+<script src="app/08-pdf.js?v=1.629.0"></script>
+<script src="app/09-open-pub.js?v=1.629.0"></script>
+<script src="app/10-open-word.js?v=1.629.0"></script>
+<script src="app/11-forms.js?v=1.629.0"></script>
+<script src="app/12-mail-merge.js?v=1.629.0"></script>
+<script src="app/13-settings.js?v=1.629.0"></script>
+<script src="app/14-tables.js?v=1.629.0"></script>
+<script src="app/15-typing.js?v=1.629.0"></script>
+<script src="app/16-page-tools.js?v=1.629.0"></script>
+<script src="app/17-more-tools.js?v=1.629.0"></script>
+<script src="app/18-safe-work.js?v=1.629.0"></script>
+<script src="app/19-extras.js?v=1.629.0"></script>
+<script src="app/20-start.js?v=1.629.0"></script>
+<script>if(FPBAD().length){const d=document.createElement('div');d.id='fpbad';d.style.cssText='position:fixed;inset:0;z-index:999;background:#fff;color:#111;font:16px/1.5 sans-serif;padding:12vh 24px;text-align:center';d.innerHTML='<h1 style="font-size:24px">FreePub did not load fully</h1><p>Check your internet connection, then try again. Your work on this computer is safe.</p><p><button style="font-size:16px;padding:10px 22px">Try again</button></p><p style="color:#555;font-size:13px">If you look after this site, upload these again: '+FPBAD().map(n=>'app/'+n+'.js').join(', ')+'</p>';d.querySelector('button').addEventListener('click',()=>location.reload());document.body.appendChild(d)}</script>
+</body>
+</html>
