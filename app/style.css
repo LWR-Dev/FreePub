@@ -421,8 +421,17 @@ body.ribmin:not(.filling)>main{grid-row:4}body.ribmin:not(.filling)>.status{grid
 :root{--red:light-dark(#c42b2b,#ff9088)}.clog .v{color:light-dark(#007f52,#4fd39c)!important}#dlg a{color:light-dark(#00704f,#6fd3ac)}
 #ctx button small{align-self:center;line-height:1}
 
-.starts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.starts button,.carry button,.carrya{font:inherit;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:8px;cursor:pointer}.starts button{padding:8px 14px}.starts button.pri{background:var(--acb);color:#fff;border-color:var(--acb);font-weight:600}.starts button:hover,.carry button:hover,.carrya:hover{border-color:var(--ac)}
-.carry{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin:0 0 8px}.carry button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;text-align:left;min-height:64px;justify-content:flex-start}.carry .mini{flex:none;max-height:58px;overflow:hidden}.carry span{min-width:0}.carry b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.carry small{display:block;color:var(--mut)}.carrya{margin:0 0 14px;padding:5px 12px}
+.starts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px;max-width:1080px}.starts button,.carrya{font:inherit;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:8px;cursor:pointer}.starts button{padding:10px 14px;min-height:58px;display:flex;align-items:center;gap:12px;text-align:left}
+.starts svg{flex:none;width:24px;height:24px;color:var(--ac)}
+.starts span{min-width:0}
+.starts b,.starts small{display:block}
+.starts small{color:var(--mut);font-size:12px}
+.hback{display:inline-flex;align-items:center;gap:8px;margin:0 0 4px}
+.hback svg{width:18px;height:18px}
+.recents .card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.recents+.carrya{margin-top:14px}
+@media(max-width:1000px){.starts{grid-template-columns:repeat(2,minmax(0,1fr))}}.starts button:hover,.carrya:hover{border-color:var(--ac)}
+.carrya{margin:0 0 14px;padding:5px 12px}
 
 #pages td .tx,.page td .tx{tab-size:36px}
 /* a phone: tools folded into buttons need less height, so the page gets it */

@@ -178,4 +178,4 @@ Object.assign(ACT,{
 const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 function textOver(it){try{return!!fitLayout({...it,text:sub(it.text,0,doc.pages.length)},screenMeasure(it),[]).L.over}catch(e){return false}}
 for(const id of ['#fmany','#fmanyd'])$(id).addEventListener('change',e=>{const L=[...e.target.files],fs=L.filter(f=>(id==='#fmany'?/\.(pub|docx|docm|dotx|doc|dot|rtf|odt|ott|pptx|ppsx|potx|pptm|ppt|pps|odp|odg|pdf)$/i:/\.(pub|docx|docm|dotx|doc|dot|rtf|odt|ott|pptx|ppsx|potx|pptm|ppt|pps|odp|odg)$/i).test(f.name)&&!/^[.~]/.test(f.name)).sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name));e.target.value='';if(!$('#cm-n'))return;CM={files:fs};$('#cm-n').innerHTML=fs.length?`<b>${plural(fs.length,'file')} ready.</b>`:'<b>No files FreePub can convert there.</b>';$('#cm-go').disabled=!fs.length});
-FPRUN['18-safe-work']='1.629.0';
+FPRUN['18-safe-work']='1.630.0';

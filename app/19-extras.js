@@ -1589,7 +1589,7 @@ function blockItems(k,p){if(!k.startsWith('b:'))return partItems(k,p);const B=br
     case'lsq':return[0,1,2,3,4].map(i=>S('rect',x+W/2-46+i*20,y,12,12,i%2?A:B.primary));
     case'lfade':return[S('rect',x,y,W,5,B.primary,{grad:'h',g2:'#ffffff'})];
     case'fdouble':return[S('rect',x,y,W,140,'',{stroke:B.primary,sw:2,wrap:'none'}),S('rect',x+6,y+6,W-12,128,'',{stroke:A,sw:1,wrap:'none'})];
-    case'aevent':return[S('rect',x,y,250,110,'#ffffff',{stroke:B.primary,sw:1.5}),S('rect',x,y,72,110,B.primary),T({x:x+4,y:y+20,w:64,h:18,text:'JUNE',size:13,...H,color:on(B.primary),align:'center'}),T({x:x+4,y:y+38,w:64,h:44,text:'14',size:36,...H,color:on(B.primary),align:'center'}),T({x:x+84,y:y+12,w:156,h:24,text:'Open evening',size:17,...H}),T({x:x+84,y:y+42,w:156,h:58,text:'5 pm to 8 pm\nMain hall\nEveryone welcome',size:10.5})];
+    case'aevent':return[S('rect',x,y,250,110,'#ffffff',{stroke:B.primary,sw:1.5}),S('rect',x,y,72,110,B.primary),T({x:x+4,y:y+20,w:64,h:18,text:'JUNE',size:13,...H,color:on(B.primary),align:'center'}),T({x:x+4,y:y+38,w:64,h:44,text:'14',size:36,...H,color:on(B.primary),align:'center'}),T({x:x+84,y:y+12,w:156,h:24,text:'Product launch',size:17,...H}),T({x:x+84,y:y+42,w:156,h:58,text:'2 pm to 4 pm\nMain office\nEveryone welcome',size:10.5})];
     case'around':return[S('ellipse',x,y,120,120,A),S('ellipse',x+7,y+7,106,106,'',{stroke:on(A),sw:1.5}),T({x:x+18,y:y+34,w:84,h:52,text:'New event',size:18,b:true,color:on(A),font:B.headFont,align:'center',valign:'middle',fit:'shrink'})];
     case'aarrow':return[S('homeplate',x,y,220,60,B.primary,{text:'This way',size:20,b:true,color:on(B.primary),font:B.headFont,align:'center'})];
     case'aribbon':return[S('chevron',x,y+10,50,44,B.secondary||A),S('chevron',x+W-50,y+10,50,44,B.secondary||A,{rot:180}),S('rect',x+32,y,W-64,44,B.primary),T({x:x+44,y:y+6,w:W-88,h:32,text:'Well done!',size:20,b:true,color:on(B.primary),font:B.headFont,align:'center',valign:'middle',fit:'shrink'})];
@@ -2219,4 +2219,4 @@ ACT.mlcalgo=()=>{const C=mlCal(),m=+$('#cal-m').value,y=Math.round(+$('#cal-y').
   const F={};for(const[k,v]of Object.entries(t.cf||{}))if(/^0,/.test(k))F[k]=v;if(old)for(const k in K.cf)F[k]=old;t.cf=F;for(const k in t.cfm||{}){const r=+k.split(',')[0];if(r>=t.rows)delete t.cfm[k];else if(r)delete t.cfm[k].fmt}
   if(h){const q=mlMY.exec(h.text),e=q.index+q[0].length,v=N.text,d=v.length-q[0].length;h.text=h.text.slice(0,q.index)+v+h.text.slice(e);if(h.fmt)h.fmt=h.fmt.map(([a,b,o])=>[a>=e?a+d:Math.min(a,e+d),b>=e?b+d:Math.min(b,e+d),o]).filter(([a,b])=>b>a)}
   tsel=null;changed();setTab(tab);toast('Calendar changed to '+N.text)};
-FPRUN['19-extras']='1.629.0';
+FPRUN['19-extras']='1.630.0';

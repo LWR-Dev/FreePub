@@ -382,7 +382,7 @@ function colNeeds(t){const P_=cellPad(t),need=Array(t.cols).fill(18),span=new Se
 /* double-click a line in a table: the column before it, or the row above it, fits its words */
 function lineFit(t,ax,i){saveState();const G=cellFields(t),w0=t.w,h0=t.h;if(ax==='c'){const W=t.colW.map(f=>f*t.w),m=marginBox(),max=Math.max(40,Math.min(m.x+m.w,doc.w)-t.x-(t.w-W[i]));W[i]=Math.min(colNeeds(t)[i],Math.max(max,W[i]));t.w=W.reduce((a,b)=>a+b,0);t.colW=W.map(w=>w/t.w)}else{const H=rowHs(t).slice();let n=0;for(let c=0;c<t.cols;c++)if(!mergeAt(t,i,c))n=Math.max(n,cellNeed(t,i,c));H[i]=Math.max(12,n||(+t.size||10)*1.5);t.h=H.reduce((a,b)=>a+b,0);t.rowH=H.map(h=>h/t.h)}stay(t,w0,h0);putFields(t,G);changed();if(ax==='c')for(let r=0;r<t.rows;r++)growCell(t,r,i)}
 {let L=null;/* the lines are drawn again at the first click, so two clicks are counted here */pg.addEventListener('pointermove',e=>{if(L&&e.buttons&&Math.hypot(e.clientX-L.x,e.clientY-L.y)>3)L=null},true);pg.addEventListener('pointerdown',e=>{const l=e.button===0&&e.target.closest?.('[data-tl]'),t=selItems()[0];if(!l||t?.type!=='table'||t.lock||fillMode){L=null;return}const k=t.id+l.dataset.tl,n=performance.now(),two=L&&L.k===k&&n-L.n<450&&Math.hypot(e.clientX-L.x,e.clientY-L.y)<5;L=two?null:{k,n,x:e.clientX,y:e.clientY};if(!two)return;e.preventDefault();e.stopImmediatePropagation();const[ax,i]=l.dataset.tl.split(',');lineFit(t,ax,+i)},true)}
-FPRUN['17-more-tools']='1.629.0';
+FPRUN['17-more-tools']='1.630.0';
 
 /* cells of a table with box signs or writing lines in them, as text boxes of their own: "Make this form fillable" reads them like other words */
 const SIGNC=/[☐□❑❏❐❒]/;

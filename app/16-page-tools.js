@@ -5,7 +5,7 @@ Object.assign(ACT,{
 });
 
 /* ---------- page parts ---------- */
-const FPARTS=[['name','Name and address'],['contact','Phone and email'],['dob','Date of birth'],['dmy','Date in boxes (DD MM YYYY)'],['bank','Bank details'],['yn','Yes / No question'],['ticks','Tick list'],['rate','Rating 1 to 5'],['likert','Agree / disagree grid'],['other','Tick list with Other'],['agree','Agreement tick box'],['sig','Signature and date'],['email2','Email with confirm'],['emerg','Emergency contact'],['parent','Parent or carer'],['event','Event details'],['office','For office use only'],['pnav','Next and previous page buttons']];
+const FPARTS=[['name','Name and address'],['contact','Phone and email'],['dob','Date of birth'],['dmy','Date in boxes (DD MM YYYY)'],['bank','Bank details'],['yn','Yes / No question'],['ticks','Tick list'],['rate','Rating 1 to 5'],['likert','Agree / disagree grid'],['other','Tick list with Other'],['agree','Agreement tick box'],['sig','Signature and date'],['email2','Email with confirm'],['emerg','Emergency contact'],['parent','Line manager'],['event','Event details'],['office','For office use only'],['pnav','Next and previous page buttons']];
 function formPart(k,p){const mb=marginBox(),W=p.w||Math.min(470,mb.w),x=Math.max(mb.x,Math.min(p.x,mb.x+mb.w-W)),y=p.y,out=[],used=new Set(),LW=110;
   const nm=b=>{let n=uniqueName(b);while(used.has(n)){const m=+n.slice(b.length)+1;n=b+m;while(used.has(n)||[...doc.pages,...allM()].some(pg=>pg.items.some(i=>i.type==='field'&&i.name===n)))n=b+(+n.slice(b.length)+1)}used.add(n);return n};
   const L=(dx,dy,w,t,o={})=>{const i=make('text',{x:x+dx,y:y+dy,w,h:20,text:t,size:10,pad:0,valign:'middle',...o});out.push(i);return i};
@@ -28,7 +28,7 @@ function formPart(k,p){const mb=marginBox(),W=p.w||Math.min(470,mb.w),x=Math.max
     case 'other':{L(0,0,W,'Tick all that apply',{b:true});['First choice','Second choice','Third choice'].forEach((t,i)=>{F(0,26+i*22,13,13,'Tick',{kind:'check',tip:t});L(20,23+i*22,W-20,t)});const oy=26+3*22,c=F(0,oy,13,13,'Other',{kind:'check',tip:'Other'});L(20,oy-3,110,'Other (please say)');F(130,oy-3,W-130,20,'OtherDetails',{tip:'Other, please say',sifn:c.name});break}
     case 'email2':{const a=row(0,'Email','Email',{ftype:'email'});row(26,'Confirm email','ConfirmEmail',{ftype:'email',vmatch:a.name});break}
     case 'pnav':{const l=F(0,0,110,24,'Back',{kind:'btn',bact:'prev',blab:'◀ Previous page',size:10});const r=F(W-110,0,110,24,'Next',{kind:'btn',bact:'next',blab:'Next page ▶',size:10});break}
-    case 'parent':L(0,0,W,'Parent or carer',{b:true,size:11});row(26,'Name','ParentName');row(52,'Relationship','ParentRelationship');row(78,'Phone','ParentPhone',{ftype:'phone'});row(104,'Email','ParentEmail',{ftype:'email'});break;
+    case 'parent':L(0,0,W,'Line manager',{b:true,size:11});row(26,'Name','ManagerName');row(52,'Job title','ManagerJobTitle');row(78,'Phone','ManagerPhone',{ftype:'phone'});row(104,'Email','ManagerEmail',{ftype:'email'});break;
     case 'event':L(0,0,W,'Event details',{b:true,size:11});row(26,'Event title','EventTitle');row(52,'Event code','EventCode');L(0,78,LW-6,'Start date');F(LW,78,120,20,'EventStart',{kind:'date',tip:'Event start date'});L(LW+135,78,60,'Place');F(LW+195,78,W-LW-195,20,'Place',{kind:'drop',opts:'Main site, Other site, Online',tip:'Place'});break;
     case 'emerg':L(0,0,W,'Emergency contact',{b:true,size:11});row(26,'Name','EmergencyName');row(52,'Relationship','EmergencyRelationship');row(78,'Phone','EmergencyPhone',{ftype:'phone'});break;
     case 'office':out.push(make('shape',{shape:'rect',x,y,w:W,h:104,fill:'#f3f4f4',stroke:'#7a8580',sw:.75,dash:'dashed',text:''}));L(10,6,W-20,'For office use only',{b:true,size:10});[['Date received','OfficeDate',{kind:'date'}],['Checked by','OfficeCheckedBy',{}],['Reference','OfficeRef',{}]].forEach(([t,b,o],i)=>{L(10,30+i*24,LW-16,t,{size:9});F(LW,30+i*24,W-LW-10,18,b,{tip:t,fill:'#ffffff',...o})});break}
@@ -97,35 +97,35 @@ Object.assign(ACT,{
 });
 
 TEMPLATES.push(
-  {id:'register',cat:'Forms',name:'Registration form',desc:'Your details, what you are signing up for, emergency contact and consent',build:()=>tplBuild('Registration form','A4',false,(K)=>{const{R}=K;
-    K.head('Registration form','Bookings · Form RF-01');
-    K.sec(112,'1. About you');K.row(144,'Full name','FullName',{req:true});K.L(36,172,100,'Date of birth');K.F(140,172,130,20,'DateOfBirth',{kind:'date',tip:'Date of birth',req:true});K.L(300,172,66,'Member no.');K.F(370,172,R-370,20,'MemberNumber',{tip:'Member number, if you have one'});
-    K.row(200,'Address','Address',{kind:'multi',h:44});K.row(252,'Postcode','Postcode');K.L(36,280,100,'Phone');K.F(140,280,150,20,'Phone',{tip:'Phone'});K.L(310,280,50,'Email');K.F(360,280,R-360,20,'Email',{tip:'Email',req:true});
-    K.sec(322,'2. Your booking');K.row(354,'Event or activity','Activity',{req:true});K.row(382,'Reference','ActivityRef');K.L(36,410,100,'How you will join');K.radios(140,410,'JoinBy',['In person','Online','Either'],100,'How you will join');
-    K.L(36,438,100,'Start date');K.F(140,438,130,20,'StartDate',{kind:'date',tip:'Start date'});
-    K.sec(478,'3. Emergency contact');K.row(510,'Name','EmergencyName');K.L(36,538,100,'Relationship');K.F(140,538,150,20,'EmergencyRelationship',{tip:'Relationship to you'});K.L(310,538,50,'Phone');K.F(360,538,R-360,20,'EmergencyPhone',{tip:'Emergency contact phone'});
-    K.sec(578,'4. Support and consent');K.F(36,612,13,13,'NeedsSupport',{kind:'check',tip:'I would like to talk about extra support'});K.T(56,609,R-56,20,'I would like to talk to someone about extra support',{size:10});
-    K.F(36,636,13,13,'PhotoConsent',{kind:'check',tip:'I agree to photos for publicity'});K.T(56,633,R-56,20,'I agree to photos of me being used in publicity',{size:10});
-    K.F(36,660,13,13,'DataConsent',{kind:'check',req:true,tip:'I agree my details are kept as set out in the privacy notice'});K.T(56,657,R-56,20,'I agree my details are kept as set out in the privacy notice',{size:10});
-    K.sig(36,700,250,'Your signature','Signature');K.L(320,710,40,'Date');K.F(360,710,R-360,20,'SignedDate',{kind:'date',tip:'Date signed'});
-    K.foot('RF-01 · Sample template')})},
-  {id:'consent',cat:'Forms',name:'Trip consent form',desc:'Consent for a trip or activity, with medical details',build:()=>tplBuild('Trip consent form','A4',false,(K)=>{const{R}=K;
-    K.head('Trip consent form','Please return by the date below');
-    K.sec(112,'1. The trip');K.row(144,'Trip','Trip',{value:'Visit to the Science Museum'});K.L(36,172,100,'Date');K.F(140,172,130,20,'TripDate',{kind:'date',tip:'Trip date'});K.L(300,172,70,'Return by');K.F(370,172,R-370,20,'ReturnBy',{kind:'date',tip:'Return this form by'});
-    K.sec(212,'2. Who is going');K.row(244,'Full name','ParticipantName',{req:true});K.row(272,'Group','Group');
-    K.sec(312,'3. Medical and dietary needs');K.L(36,344,250,'Do they have any medical needs?');K.radios(300,344,'MedicalNeeds',['Yes','No'],70,'Medical needs');K.F(36,372,R-36,54,'MedicalDetails',{kind:'multi',tip:'Medical or dietary details'});
-    K.sec(446,'4. Emergency contact during the trip');K.row(478,'Name','ContactName',{req:true});K.row(506,'Phone','ContactPhone',{req:true});
-    K.sec(546,'5. Consent');K.T(36,576,R-36,48,'I give permission for the person named above to go on this trip. I agree that staff may arrange emergency medical treatment if they cannot reach me.',{size:10,valign:'top',lh:1.35});
-    K.row(632,'Parent or carer','ParentName',{req:true});K.sig(36,668,250,'Signature','ParentSignature');K.L(320,678,40,'Date');K.F(360,678,R-360,20,'ConsentDate',{kind:'date',tip:'Date signed'});
-    K.foot('Sample template')})},
-  {id:'survey',cat:'Forms',name:'Feedback survey',desc:'Rate each statement from 1 to 5, with comments',build:()=>tplBuild('Feedback survey','A4',false,(K)=>{const{R}=K;
+  {id:'register',cat:'Forms',name:'Event registration form',desc:'Contact details, which event, dietary and access needs',build:()=>tplBuild('Event registration form','A4',false,(K)=>{const{R}=K;
+    K.head('Event registration form','Events team · Form EV-01');
+    K.sec(112,'1. Your details');K.row(144,'Full name','FullName',{req:true});K.row(172,'Job title','JobTitle');K.row(200,'Organisation','Organisation');
+    K.L(36,228,100,'Phone');K.F(140,228,150,20,'Phone',{tip:'Phone'});K.L(310,228,50,'Email');K.F(360,228,R-360,20,'Email',{tip:'Email',req:true});
+    K.sec(270,'2. The event');K.row(302,'Event','EventName',{req:true});K.L(36,330,100,'Date');K.F(140,330,130,20,'EventDate',{kind:'date',tip:'Event date'});K.L(300,330,70,'Places');K.F(370,330,R-370,20,'Places',{tip:'Number of places'});
+    K.L(36,358,100,'How you will join');K.radios(140,358,'JoinBy',['In person','Online'],100,'How you will join');
+    K.sec(400,'3. Food and access');K.L(36,432,100,'Food');[['Vegetarian','Vegetarian'],['Vegan','Vegan'],['GlutenFree','Gluten free'],['OtherFood','Other']].forEach(([n,l],i)=>{K.F(140+i*100,435,13,13,n,{kind:'check',tip:l});K.T(160+i*100,432,78,20,l,{size:10})});
+    K.L(36,460,400,'Anything we should know, such as allergies or step-free access');K.F(36,484,R-36,60,'Needs',{kind:'multi',tip:'Allergies, access or other needs'});
+    K.sec(568,'4. Your agreement');K.F(36,602,13,13,'KeepInTouch',{kind:'check',tip:'Tell me about future events'});K.T(56,599,R-56,20,'Tell me about future events by email',{size:10});
+    K.F(36,626,13,13,'DataConsent',{kind:'check',req:true,tip:'I agree my details are kept as set out in the privacy notice'});K.T(56,623,R-56,20,'I agree my details are kept as set out in the privacy notice',{size:10});
+    K.sig(36,668,250,'Your signature','Signature');K.L(320,678,40,'Date');K.F(360,678,R-360,20,'SignedDate',{kind:'date',tip:'Date signed'});
+    K.foot('EV-01 · Sample template')})},
+  {id:'consent',cat:'Forms',name:'Photo and video consent',desc:'Permission to use photos and film, and where they may appear',build:()=>tplBuild('Photo and video consent','A4',false,(K)=>{const{R}=K;
+    K.head('Photo and video consent','Communications · Form CM-02');
+    K.sec(112,'1. The photos or film');K.row(144,'What it is for','Purpose',{req:true});K.L(36,172,100,'Date taken');K.F(140,172,130,20,'ShootDate',{kind:'date',tip:'Date taken'});K.L(300,172,70,'Place');K.F(370,172,R-370,20,'Place',{tip:'Place'});K.row(200,'Taken by','TakenBy');
+    K.sec(240,'2. About you');K.row(272,'Full name','FullName',{req:true});K.row(300,'Organisation','Organisation');K.L(36,328,100,'Phone');K.F(140,328,150,20,'Phone',{tip:'Phone'});K.L(310,328,50,'Email');K.F(360,328,R-360,20,'Email',{tip:'Email'});
+    K.sec(368,'3. Where we may use them');[['Website','Our website'],['SocialMedia','Social media'],['Printed','Leaflets, posters and reports'],['Press','Newspapers and magazines'],['Internal','Inside the organisation only']].forEach(([n,l],i)=>{const x=i%2?300:36,y=402+(i>>1)*26;K.F(x,y,13,13,n,{kind:'check',tip:l});K.T(x+20,y-3,220,20,l,{size:10})});
+    K.L(36,484,250,'May we show your name with them?');K.radios(300,484,'ShowName',['Yes','No'],70,'Show my name');
+    K.sec(524,'4. Your agreement');K.T(36,554,R-36,52,'I agree that photos or film of me may be used in the places ticked above. I will not be paid for this. I can change my mind at any time by getting in touch, and you will stop using them in anything new.',{size:10,valign:'top',lh:1.35});
+    K.sig(36,626,250,'Signature','Signature');K.L(320,636,40,'Date');K.F(360,636,R-360,20,'ConsentDate',{kind:'date',tip:'Date signed'});
+    K.foot('CM-02 · Sample template')})},
+  {id:'survey',cat:'Forms',name:'Customer feedback survey',desc:'Rate each statement from 1 to 5, with comments',build:()=>tplBuild('Customer feedback survey','A4',false,(K)=>{const{R}=K;
     K.head('Your feedback','Your answers help us improve. It takes 2 minutes.');
     K.sec(112,'How much do you agree?');K.T(300,140,R-300,16,'1 = strongly disagree   5 = strongly agree',{size:9,color:'#5b6660',align:'right'});
-    const qs=['It was well organised','It was useful to me','My questions were answered','The staff were helpful','I would recommend it to others'];
+    const qs=['It was easy to get what I needed','The staff were helpful','My questions were answered','It was good value','I would recommend you to others'];
     qs.forEach((q,i)=>{const y=170+i*40;K.S('shape',{shape:'rect',x:36,y:y-6,w:R-36,h:32,fill:i%2?'#ffffff':'#f4f6f5',stroke:''});K.T(46,y,230,20,q,{size:10.5});K.radios(300,y,'Q'+(i+1),['1','2','3','4','5'],44,q)});
     K.sec(380,'What went well?');K.F(36,412,R-36,80,'WentWell',{kind:'multi',tip:'What went well'});
     K.sec(510,'What could be better?');K.F(36,542,R-36,80,'Improve',{kind:'multi',tip:'What could be better'});
-    K.row(644,'Event or service','Event');K.L(36,672,100,'Date');K.F(140,672,130,20,'SurveyDate',{kind:'date',tip:'Date'});
+    K.row(644,'Product or service','Service');K.L(36,672,100,'Date');K.F(140,672,130,20,'SurveyDate',{kind:'date',tip:'Date'});
     K.foot('Sample template')})},
   {id:'expenses',cat:'Forms',name:'Expense claim',desc:'Claim table with receipts, totals and approval',build:()=>tplBuild('Expense claim','A4',false,(K)=>{const{R}=K;
     K.head('Expense claim','Finance · Form FN-02');
@@ -138,15 +138,15 @@ TEMPLATES.push(
     K.radios(48,660,'Approval',['Approved','Not approved'],120,'Approval decision');K.sig(48,688,240,'Budget holder signature','ApproverSignature');K.L(320,698,40,'Date');K.F(360,698,R-372,20,'ApprovedDate',{kind:'date',fill:'#ffffff',tip:'Date approved'});
     K.foot('FN-02 · Sample template')})},
   {id:'booking',cat:'Forms',name:'Room booking form',desc:'Room, date, times, layout and equipment',build:()=>tplBuild('Room booking form','A4',false,(K)=>{const{R}=K;
-    K.head('Room booking form','Estates · Form ES-04');
+    K.head('Room booking form','Facilities · Form FA-04');
     K.sec(112,'1. Who is booking');K.row(144,'Name','Name',{req:true});K.row(172,'Department','Department');K.L(36,200,100,'Phone');K.F(140,200,150,20,'Phone',{tip:'Phone'});K.L(310,200,50,'Email');K.F(360,200,R-360,20,'Email',{tip:'Email'});
-    K.sec(240,'2. Booking');K.row(272,'Room','Room',{kind:'drop',opts:'Main hall, Conference room, Library seminar room, IT suite, Sports hall'});K.L(36,300,100,'Date');K.F(140,300,130,20,'BookingDate',{kind:'date',tip:'Booking date',req:true});
+    K.sec(240,'2. Booking');K.row(272,'Room','Room',{kind:'drop',opts:'Boardroom, Conference room, Meeting room 1, Meeting room 2, Event space'});K.L(36,300,100,'Date');K.F(140,300,130,20,'BookingDate',{kind:'date',tip:'Booking date',req:true});
     K.L(36,328,100,'Start time');K.F(140,328,90,20,'StartTime',{tip:'Start time'});K.L(260,328,70,'End time');K.F(330,328,90,20,'EndTime',{tip:'End time'});K.row(356,'Number of people','People');
-    K.sec(396,'3. Layout');K.radios(36,428,'Layout',['Theatre','Classroom','Boardroom','Cabaret'],110,'Room layout');
+    K.sec(396,'3. Layout');K.radios(36,428,'Layout',['Theatre','U-shape','Boardroom','Cabaret'],110,'Room layout');
     K.sec(466,'4. Equipment needed');[['Projector','Projector'],['Microphone','Microphone'],['Laptop','Laptop'],['Flipchart','Flip chart']].forEach(([n,l],i)=>{K.F(36+i*120,500,13,13,n,{kind:'check',tip:l});K.T(56+i*120,497,95,20,l,{size:10})});
     K.sec(540,'5. Anything else?');K.F(36,572,R-36,70,'Notes',{kind:'multi',tip:'Other requests'});
     K.sig(36,670,250,'Signature','Signature');K.L(320,680,40,'Date');K.F(360,680,R-360,20,'SignedDate',{kind:'date',tip:'Date signed'});
-    K.foot('ES-04 · Sample template')})},
+    K.foot('FA-04 · Sample template')})},
   {id:'card',cat:'Cards and labels',name:'Business card',desc:'85 × 55 mm. Print 10 to a sheet',build:()=>tplBuild('Business card','Business card',false,(K,d)=>{const B=brand();K.S('shape',{shape:'rect',x:0,y:0,w:d.w,h:8,fill:'#00704f',stroke:''});K.T(14,30,d.w-28,22,'Your Name',{size:15,b:true,color:'#00704f',font:'Carlito'});K.T(14,52,d.w-28,14,'Job title',{size:9,color:'#5b6660'});K.T(14,96,d.w-28,48,'Phone 01234 567890\nname@example.org\nwww.example.org',{size:8,lh:1.35,valign:'top'})})},
   {id:'postcard',cat:'Cards and labels',name:'A6 postcard',desc:'148 × 105 mm. Print 4 to a sheet',build:()=>tplBuild('Postcard','A6 postcard',true,(K,d)=>{K.T(24,24,d.w-48,40,'Greetings!',{size:30,b:true,color:'#00704f',font:'Dancing Script'});K.T(24,74,d.w-48,60,'Write your message here.',{size:12,valign:'top'})})},
   {id:'label',cat:'Cards and labels',name:'Address label',desc:'99.1 × 38.1 mm. Use with a mail merge list',build:()=>tplBuild('Address label','Label 99.1×38.1 mm',false,(K,d)=>{K.T(10,8,d.w-20,d.h-16,'«Name»\n«Address»\n«Town» «Postcode»',{size:10,lh:1.3,valign:'middle'})})}
@@ -477,4 +477,4 @@ Object.assign(ACT,{
   accalt(i){const[, ,ref,id]=window.__acc[+i];window.__accid=[ref,id];const f=findAny(id);dialog(`<h2>Alt text</h2><div class="sbody"><p class="tip">Describe what ${esc(f?layerName(f.it).toLowerCase():'it')} shows in a sentence. Screen readers read this out.</p><label>What it shows<textarea id="alt-t" style="height:70px" autofocus>${esc(f?.it.alt||'')}</textarea></label><label class="ck"><input type="checkbox" id="alt-d"> It's only decorative</label></div><div class="acts"><button data-act="access">Back</button><button class="pri" data-act="altok">Save</button></div>`)},
   altok(){const[ref,id]=window.__accid||[];const f=findAny(id);if(f){saveState();const t=$('#alt-t').value.trim();if(t)f.it.alt=t;else delete f.it.alt;if($('#alt-d').checked)f.it.deco=true;else delete f.it.deco;changed()}ACT.access()}
 });
-FPRUN['16-page-tools']='1.629.0';
+FPRUN['16-page-tools']='1.630.0';

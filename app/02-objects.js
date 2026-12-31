@@ -487,4 +487,4 @@ function worldRings(it){const rs=ringsOf(it),r=(it.rot||0)*Math.PI/180,c=Math.co
 function linkBox(it){const b=rotBox(it);if(it.type!=='line')return b;const px=Math.max(0,(8-b.w)/2),py=Math.max(0,(8-b.h)/2);return{x:b.x-px,y:b.y-py,w:b.w+2*px,h:b.h+2*py}}
 function rotBox(it){if(it.type==='line'||!it.rot)return box(it);const pts=worldRings({...it,type:'shape',shape:'rect'}).flat();const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);return{x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)}}
 const shapeIcon=k=>{const rs=SHAPES[k][1](20,20),tp=(SHAPES[k][2]?.(20,20)||[]).map(q=>`<path d="${topD(q)}" fill="${q.o?'none':'currentColor'}" fill-opacity="${q.f<0?.3:.08}" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>`).join('');return`<svg viewBox="-2 -2 24 24" width="24" height="24"><path d="${ringsD(rs)}" fill="currentColor" fill-opacity=".18" stroke="${SHAPES[k][3]?'none':'currentColor'}" stroke-width="1.3" stroke-linejoin="round"/>${tp}</svg>`};
-FPRUN['02-objects']='1.629.0';
+FPRUN['02-objects']='1.630.0';

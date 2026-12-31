@@ -356,4 +356,4 @@ Object.assign(ACT,{
     saveState();const ex=doc.master.items.findIndex(i=>i.label==='Letterhead');if(ex>=0){doc.master.items.splice(ex,1);changed();return toast('Letterhead removed')}
     const im=new Image();im.onload=()=>{doc.master.items.unshift(make('image',{x:0,y:0,w:doc.w,h:doc.h,src:s,iw:im.naturalWidth,ih:im.naturalHeight,fit:'fill',lock:true,wrap:'none',label:'Letterhead'}));changed();toast('Letterhead added behind every page. Click again to take it off.')};im.src=s}
 });
-FPRUN['14-tables']='1.629.0';
+FPRUN['14-tables']='1.630.0';

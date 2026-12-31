@@ -211,4 +211,4 @@ const find=id=>P().items.find(i=>i.id===id)||(STH&&id===STH.id?findAny(id)?.it:0
 const selItems=()=>sel.map(find).filter(Boolean);
 /* Safari sends a click for the right button too: only the left one presses things */
 let DOWNB=0;for(const k of['pointerdown','mousedown'])window.addEventListener(k,e=>{DOWNB=e.button},true);window.addEventListener('click',e=>{if((e.button>0||DOWNB>0&&e.detail>0&&e.isTrusted)&&!e.target.closest?.('a[href]'))e.stopImmediatePropagation()},true);
-FPRUN['01-core']='1.629.0';
+FPRUN['01-core']='1.630.0';

@@ -311,7 +311,7 @@ function bsInfo(){let d=null;try{d=JSON.parse(JSON.stringify(doc))}catch(e){}con
   return`<div class="bsdoc">${d?mini(d,150):''}<div><h2>${esc(doc.name)}</h2><p>${n} page${n===1?'':'s'}<br>${esc(doc.size||'Custom')}, ${z(doc.w)} × ${z(doc.h)} ${uL()}${f?`<br>${f} box${f===1?'':'es'} to fill in`:''}</p></div></div>`}
 function bsMain(recent){return`<div class="bs-main" role="region" aria-label="Start"><h1>${bsTitle[bsTab]}</h1>${bsTab==='info'?bsInfo():''}${bsPages[bsTab]().map(([h,L])=>`${h===bsTitle[bsTab]?'':`<h2 class="bsh">${h}</h2>`}<div class="bsl">${L.map(([a,i,l,t])=>`<button data-act="${a}">${ic(i)}<span><b>${esc(l)}</b><small>${esc(t)}</small></span></button>`).join('')}</div>`).join('')}${bsTab==='open'?'<h2 class="bsh">Recent</h2>'+recent:''}</div>`}
 Object.assign(ACT,{
-  bst(k){bsTab=k;showHome()},
+  bst(k){bsTab=k;homeDir=false;showHome()},
   async freeparts(){const L=[['Fonts','fonts/LICENSE.txt'],['PDF, codes, shapes and spelling','lib/LICENSE-others.txt'],['Publisher file reader','lib/LICENSE-pubreader.txt'],['Old pictures (WMF, EMF)','lib/LICENSE-rtfjs.txt'],['Excel files and PDF reader','lib/LICENSE-xlsx.txt'],['Icons','lib/LICENSE-lucide.txt'],['Hyphenation','lib/LICENSE-hyphen.txt'],['Synonyms','lib/LICENSE-thesaurus.txt'],['Right-to-left writing','lib/LICENSE-bidi.txt'],['Words in pictures','lib/ocr/LICENSE.txt'],['English spelling','lib/dict/LICENSE-en-GB.txt'],['US English spelling','lib/dict/LICENSE-en-US.txt'],['French spelling','lib/dict/LICENSE-fr.txt'],['Spanish spelling','lib/dict/LICENSE-es.txt']];
     dialog(`<h2>Free parts and licences</h2><div class="sbody"><p class="tip">FreePub uses these free fonts and programs. Thank you to the people who made them.</p><ul class="fplist">${L.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></div><div class="btns"><button class="pri" data-act="close">Close</button></div>`)},
   async bsgo(k){await ACT.homeback();ACT[k]()}
@@ -332,4 +332,4 @@ function propFold(el){fieldTidy(el);for(const h of el.querySelectorAll(':scope>h
 function propToggle(h){const k=pKey(h);SET.pshut={...(SET.pshut||{}),[k]:pShut(k)?0:1};saveSet();propFold($('#props'))}
 $('#props').addEventListener('click',e=>{const h=e.target.closest('h4.pfold');if(h)propToggle(h)});
 $('#props').addEventListener('keydown',e=>{const h=e.target.closest?.('h4.pfold');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();propToggle(h)}});
-FPRUN['06-ribbon']='1.629.0';
+FPRUN['06-ribbon']='1.630.0';

@@ -185,4 +185,4 @@ Object.assign(ACT,{
     }catch(e){console.error(e);toast('Sorry, that PDF could not be read')}},
   bgclear(){if(P().bg==null)return;saveState();delete P().bg;changed()}
 });
-FPRUN['12-mail-merge']='1.629.0';
+FPRUN['12-mail-merge']='1.630.0';

@@ -557,4 +557,4 @@ ws.addEventListener('scroll',()=>{if(doc)drawRulers()});
 $('#zoom').addEventListener('input',e=>setZoom(e.target.value/100));
 new ResizeObserver(()=>{if(doc)drawRulers()}).observe(ws);
 ws.addEventListener('pointerdown',e=>{if(tool&&(e.target===ws||e.target===pw)&&e.button===0&&!fillMode){e.preventDefault();const q=ws.getBoundingClientRect();if(e.clientX<q.left+ws.clientWidth&&e.clientY<q.top+ws.clientHeight)pg.dispatchEvent(new PointerEvent('pointerdown',e));return}if(e.target===ws||e.target===pw){if(editing)finishEdit();if(!e.shiftKey)sel=[];{const q=ws.getBoundingClientRect();if(e.button===0&&e.pointerType!=='touch'&&!fillMode&&!tool&&!picking&&!cropping&&!wrapEdit&&!painter&&!linking&&e.clientX<q.left+ws.clientWidth&&e.clientY<q.top+ws.clientHeight){drag={mode:'marq',start:pos(e)};e.preventDefault()}}renderSel();renderProps();syncRibbon();status()}});
-FPRUN['05-actions']='1.629.0';
+FPRUN['05-actions']='1.630.0';

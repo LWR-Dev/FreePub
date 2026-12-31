@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FreePub</title>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#00704f"><meta name="freepub-version" content="1.629.0"><meta name="description" content="FreePub: design and fill printable forms in your web browser. Opens old Publisher (.pub) files and saves fillable PDFs.">
+<meta name="theme-color" content="#00704f"><meta name="freepub-version" content="1.630.0"><meta name="description" content="FreePub: design and fill printable forms in your web browser. Opens old Publisher (.pub) files and saves fillable PDFs.">
 <meta property="og:type" content="website"><meta property="og:title" content="FreePub"><meta property="og:description" content="Design and fill printable forms in your web browser."><meta property="og:image" content="https://freepub.lwr.fyi/icons/social.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A browser-based page layout app for designing printable and fillable forms. Place text boxes, tables, lines, shapes, pictures and form fields freely on pages with rulers, margins, guides and snapping, then export a fillable PDF. Works like a desktop publishing program with a ribbon toolbar, page thumbnails and a format panel.">
-<link rel="stylesheet" href="app/style.css?v=1.629.0">
+<link rel="stylesheet" href="app/style.css?v=1.630.0">
 </head>
 <body>
 <noscript><p class="nojs">FreePub needs JavaScript. Please turn it on in your browser, then open this page again.</p></noscript>
@@ -36,26 +36,26 @@
 <script src="lib/JsBarcode.all.min.js"></script>
 <script>/* each part says its version when it has run, so a missing or old file is noticed */
 const FPRUN={},FPBAD=skip=>[...document.querySelectorAll('script[src^="app/"]')].map(s=>s.getAttribute('src').slice(4).replace(/\.js.*/,'')).filter(n=>n!==skip&&FPRUN[n]!==document.querySelector('meta[name=freepub-version]').content);</script>
-<script src="app/01-core.js?v=1.629.0"></script>
-<script src="app/02-objects.js?v=1.629.0"></script>
-<script src="app/03-text.js?v=1.629.0"></script>
-<script src="app/04-page.js?v=1.629.0"></script>
-<script src="app/05-actions.js?v=1.629.0"></script>
-<script src="app/06-ribbon.js?v=1.629.0"></script>
-<script src="app/07-publisher.js?v=1.629.0"></script>
-<script src="app/08-pdf.js?v=1.629.0"></script>
-<script src="app/09-open-pub.js?v=1.629.0"></script>
-<script src="app/10-open-word.js?v=1.629.0"></script>
-<script src="app/11-forms.js?v=1.629.0"></script>
-<script src="app/12-mail-merge.js?v=1.629.0"></script>
-<script src="app/13-settings.js?v=1.629.0"></script>
-<script src="app/14-tables.js?v=1.629.0"></script>
-<script src="app/15-typing.js?v=1.629.0"></script>
-<script src="app/16-page-tools.js?v=1.629.0"></script>
-<script src="app/17-more-tools.js?v=1.629.0"></script>
-<script src="app/18-safe-work.js?v=1.629.0"></script>
-<script src="app/19-extras.js?v=1.629.0"></script>
-<script src="app/20-start.js?v=1.629.0"></script>
+<script src="app/01-core.js?v=1.630.0"></script>
+<script src="app/02-objects.js?v=1.630.0"></script>
+<script src="app/03-text.js?v=1.630.0"></script>
+<script src="app/04-page.js?v=1.630.0"></script>
+<script src="app/05-actions.js?v=1.630.0"></script>
+<script src="app/06-ribbon.js?v=1.630.0"></script>
+<script src="app/07-publisher.js?v=1.630.0"></script>
+<script src="app/08-pdf.js?v=1.630.0"></script>
+<script src="app/09-open-pub.js?v=1.630.0"></script>
+<script src="app/10-open-word.js?v=1.630.0"></script>
+<script src="app/11-forms.js?v=1.630.0"></script>
+<script src="app/12-mail-merge.js?v=1.630.0"></script>
+<script src="app/13-settings.js?v=1.630.0"></script>
+<script src="app/14-tables.js?v=1.630.0"></script>
+<script src="app/15-typing.js?v=1.630.0"></script>
+<script src="app/16-page-tools.js?v=1.630.0"></script>
+<script src="app/17-more-tools.js?v=1.630.0"></script>
+<script src="app/18-safe-work.js?v=1.630.0"></script>
+<script src="app/19-extras.js?v=1.630.0"></script>
+<script src="app/20-start.js?v=1.630.0"></script>
 <script>if(FPBAD().length){const d=document.createElement('div');d.id='fpbad';d.style.cssText='position:fixed;inset:0;z-index:999;background:#fff;color:#111;font:16px/1.5 sans-serif;padding:12vh 24px;text-align:center';d.innerHTML='<h1 style="font-size:24px">FreePub did not load fully</h1><p>Check your internet connection, then try again. Your work on this computer is safe.</p><p><button style="font-size:16px;padding:10px 22px">Try again</button></p><p style="color:#555;font-size:13px">If you look after this site, upload these again: '+FPBAD().map(n=>'app/'+n+'.js').join(', ')+'</p>';d.querySelector('button').addEventListener('click',()=>location.reload());document.body.appendChild(d)}</script>
 </body>
 </html>
