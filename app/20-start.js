@@ -28,4 +28,4 @@ document.fonts?.ready.then(lateDraw);
 if('launchQueue' in window)try{window.launchQueue.setConsumer(async lp=>{for(const h of lp.files||[]){try{const f=await h.getFile();await openAny(f);break}catch(e){console.warn(e)}}})}catch(e){}
 /* FreePub shown inside another site could be used to trick people into clicks: cover it and offer the real page */
 try{if(window.top!==window.self&&!IN_CLAUDE){const d=document.createElement('div');d.id='framed';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#fff;color:#111;display:grid;place-content:center;gap:12px;text-align:center;font:18px Arial,sans-serif;padding:20px';const a=document.createElement('a');a.href=location.href;a.target='_top';a.textContent='Open FreePub';a.style.cssText='color:#005fcc;font-weight:700';d.append('FreePub works in its own page, not inside another one.',a);document.documentElement.append(d);document.body.inert=true}}catch(e){}
-FPRUN['20-start']='1.627.0';
+FPRUN['20-start']='1.629.0';

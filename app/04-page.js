@@ -519,4 +519,4 @@ function writeEdit(E,skip){const{id,r,c,tx}=E;
   else v=tx.innerText.replace(/\n$/,'');
   if(it){const old=r==null?it.text:it.cells[r][c],FK=f=>JSON.stringify((f||[]).map(([a,b,o])=>[a,b,Object.keys(o).sort().map(k=>[k,o[k]])])),fch=nf!==null&&FK(nf)!==FK(r==null?it.fmt:cellFmtOf(it,r,c));if(!skip&&(old!==v||fch)){if(!E.quiet)saveState();E.w0??=old;if(r==null){it.text=v;if(nf!==null){if(nf)it.fmt=nf;else delete it.fmt}if(it.type==='text'&&it.rtl==null&&rtlish(v)&&!rtlish(old))setRtl(it,true);if(old!==v){ordSup(it,old);autoLink(it,old)}}else{it.cells[r][c]=v;{const K=r+','+c,f=it.cfm?.[K]?.f;if(f&&v){const A=fmtArr(v,nf||null);for(const o of A)if(!o.f)o.f=f;nf=onlyCellK(packFmt(A,cellStyle(it,r,c)));delete it.cfm[K].f}}setCellFmt(it,r,c,nf||null);if(old!==v)autoLink(cellIt(it,r,c),old)}}}
 }
-FPRUN['04-page']='1.627.0';
+FPRUN['04-page']='1.629.0';

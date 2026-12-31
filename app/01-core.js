@@ -14,7 +14,7 @@ const SGRP=[['Paper',/^(A\d|B\d|Letter|Legal|Executive|Tabloid|Square)/],['Cards
 const sizeOpts=()=>{const L=SGRP.map(([n])=>[n,[]]);for(const k of Object.keys(SIZES)){let i=/envelope/i.test(k)?3:/^A\d/.test(k)&&!/postcard/.test(k)?0:SGRP.findIndex(([,re])=>re.test(k));L[i][1].push(k)}return L.filter(([,a])=>a.length).map(([n,a])=>`<optgroup label="${n}">${a.map(k=>`<option value="${esc(k)}"${doc.size===k?' selected':''}>${esc(k)}</option>`).join('')}</optgroup>`).join('')};
 const BADSUB=new Set(['IBMPlexSansArabic','DejaVuSans','Arimo','Carlito','Caveat','Cousine','EBGaramond','FiraSans','Inter','Merriweather','NotoSans','NotoSerif','Pacifico','Poppins','SourceSans3','Tinos']);
 const FONTS=Object.create(null);
-const FCAT={k:'College fonts',u:'Your fonts',s:'Sans serif',r:'Serif',m:'Monospace',d:'Display and handwriting'};
+const FCAT={k:'Your brand fonts',u:'Your fonts',s:'Sans serif',r:'Serif',m:'Monospace',d:'Display and handwriting'};
 for(const [k,n,c,v,fb] of [
  ['Arimo','Arimo (Arial-style)','s'],['Carlito','Carlito (Calibri-style)','s'],['Archivo Narrow','Archivo Narrow (Arial Narrow-style)','s'],['Inter','Inter','s'],['Roboto','Roboto','s'],['Open Sans','Open Sans','s'],['Lato','Lato','s'],['Montserrat','Montserrat','s'],['Poppins','Poppins','s'],['Raleway','Raleway','s'],['Nunito','Nunito','s'],['Source Sans 3','Source Sans 3','s'],['Work Sans','Work Sans','s'],['PT Sans','PT Sans','s'],['Noto Sans','Noto Sans','s'],['Fira Sans','Fira Sans','s'],['Ubuntu','Ubuntu','s'],['Libre Franklin','Libre Franklin','s'],['Schibsted Grotesk','Schibsted Grotesk','s'],['Oswald','Oswald','s','RB'],
  ['Tinos','Tinos (Times New Roman-style)','r'],['Caladea','Caladea (Cambria-style)','r'],['Gelasio','Gelasio (Georgia-style)','r'],['Merriweather','Merriweather','r'],['PT Serif','PT Serif','r'],['Libre Baskerville','Libre Baskerville','r'],['Playfair Display','Playfair Display','r'],['EB Garamond','EB Garamond','r'],['Lora','Lora','r'],['Noto Serif','Noto Serif','r'],
@@ -211,4 +211,4 @@ const find=id=>P().items.find(i=>i.id===id)||(STH&&id===STH.id?findAny(id)?.it:0
 const selItems=()=>sel.map(find).filter(Boolean);
 /* Safari sends a click for the right button too: only the left one presses things */
 let DOWNB=0;for(const k of['pointerdown','mousedown'])window.addEventListener(k,e=>{DOWNB=e.button},true);window.addEventListener('click',e=>{if((e.button>0||DOWNB>0&&e.detail>0&&e.isTrusted)&&!e.target.closest?.('a[href]'))e.stopImmediatePropagation()},true);
-FPRUN['01-core']='1.627.0';
+FPRUN['01-core']='1.629.0';

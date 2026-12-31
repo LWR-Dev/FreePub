@@ -192,4 +192,4 @@ function storyInfo(it,pi,measFor,depth=0){const p=depth<60&&findPrev(it.id);if(!
 async function storyInfoA(it,pi,measFor,depth=0){const p=depth<60&&findPrev(it.id);if(!p)return subF(it.text,it.fmt,pi,doc.pages.length);
   const s=await storyInfoA(p.it,p.pi,measFor,depth+1),src={...p.it,...(s.nx||{}),text:s.t,fmt:s.f},L=layoutText(src,await measFor(src),wrapObstacles(p.it,p.list));
   return L.restOff==null?{t:'',f:undefined}:{t:s.t.slice(L.restOff),f:shiftF(s.f,L.restOff),nx:L.nx}}
-FPRUN['15-typing']='1.627.0';
+FPRUN['15-typing']='1.629.0';

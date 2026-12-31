@@ -417,4 +417,4 @@ function itemHTML0(it,pi=cur){
   return fxWrap(it,`<div class="it ${it.type}${cls}${it.ph&&!it.text&&it.type==='text'?' phint':''}" data-id="${it.id}" style="${s}">${inner}</div>`)+((q=>q?`<div class="rqs" style="left:${reqX(it,q)}px;top:${it.y-3}px">*</div>`:'')(reqStar(it,pi)));
 }
 const pageInner=(p,i=cur)=>borderSVG(pageBorder(p),doc.w,doc.h)+(!p.noMaster&&!isMPage(p)?masterOf(p).items.map(it=>itemHTML(it,i)).join(''):'')+spanHTML(i,p)+p.items.map(it=>itemHTML(it,i)).join('');
-FPRUN['03-text']='1.627.0';
+FPRUN['03-text']='1.629.0';

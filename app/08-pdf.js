@@ -895,4 +895,4 @@ async function oddPic(f){let u=new Uint8Array(await f.arrayBuffer());const n=(f.
   if(/^image\/svg/.test(f.type)||/\.svg$/.test(n)){const url='data:image/svg+xml;base64,'+picB64(u),im=await loadImg(url),w=im.naturalWidth||300,h=im.naturalHeight||300,k=Math.max(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/png')}
   if(String.fromCharCode(...u.subarray(4,8))==='ftyp'&&/^(heic|heix|hevc|mif1|msf1|heim)$/.test(String.fromCharCode(...u.subarray(8,12)))&&!(await loadImg(URL.createObjectURL(f)).then(()=>1,()=>0)))throw new Error('heic');return null}
 const picSorry=e=>toast(e?.message==='heic'?'That is an iPhone photo (HEIC), which this browser can\'t show. Save it as JPEG on the phone or computer, or open FreePub in Safari':e?.message==='eps'?'That EPS drawing has no preview inside it. Save it as a PDF or SVG and insert that':'Could not read that picture');
-FPRUN['08-pdf']='1.627.0';
+FPRUN['08-pdf']='1.629.0';

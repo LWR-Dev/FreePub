@@ -303,7 +303,7 @@ const kv={get:k=>LIB.tx('readonly',s=>s.get(k),'kv').then(r=>r?.v),set:(k,v)=>LI
 async function packKey(pass,salt,n){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:n>0?Math.min(+n,5e6):310000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function packLock(obj,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),n=1000000,k=await packKey(pass,salt,n),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(obj))));
   return{app:'form-studio-branding',v:1,n,salt:await bytesB64(salt),iv:await bytesB64(iv),data:await bytesB64(ct)}}
-/* college kit fonts: each file is a 12-byte iv + the font locked with the kit's own key, which lives inside the locked pack */
+/* brand kit fonts: each file is a 12-byte iv + the font locked with the kit's own key, which lives inside the locked pack */
 const KITP={};let KITFILES={};/* files of a kit opened from a zip, by name */
 /* one font of the kit, unlocked: kept here already, from an opened zip, or from the site */
 async function kitRaw(k,file,keep=true){let buf=await kv.get('kf:'+file).catch(()=>null);if(buf)return buf;let b=KITFILES[file];if(!b){const r=await fetch(file).catch(()=>null);if(!r?.ok)return null;b=new Uint8Array(await r.arrayBuffer())}
@@ -313,7 +313,7 @@ async function kitOut(){kitDrop();for(const[k,F]of Object.entries(FONTS))if(F.ki
   try{await LIB.tx('readwrite',s=>{const q=s.getAllKeys();q.onsuccess=()=>{for(const k of q.result)if(String(k).startsWith('kf:'))s.delete(k)};return q},'kv')}catch(e){}}
 /* the site has newer branding than the one unlocked here: its fonts have a new lock, so the new passphrase is needed once */
 const packOld=()=>!!(BRANDPACK&&LOCKEDPACK&&(BRANDPACK.s?BRANDPACK.s!==LOCKEDPACK.salt:LOCKEDPACK.n>0));
-function packTell(){if(packOld())toastDo('The college branding has a new passphrase.','Type it',()=>openSettings('brand'))}
+function packTell(){if(packOld())toastDo('The branding has a new passphrase.','Type it',()=>openSettings('brand'))}
 
 function kitInit(){const L=BRANDPACK?.fonts;if(!L?.length||!BRANDPACK.fontkey)return;
   for(const f of L){const F=FONTS[f.family];if(F&&F.user&&!F.kit)continue;if(F?.kit)continue;FONTS[f.family]={n:f.family,c:'k',f:'u:'+f.family,p:'H',css:`'${f.family.replace(/'/g,'')}','FP RTL','Arimo','DejaVu Sans',sans-serif`,v:Object.keys(f.files),sub:false,user:true,kit:f.files}}
@@ -330,7 +330,7 @@ const logoSrc=()=>BRANDIMG.logo||BRANDPACK?.logo||'',letterSrc=()=>BRANDIMG.lett
 async function brandImageFrom(file){if(/\.pdf$/i.test(file.name)||file.type==='application/pdf'){const r=await pdfToBg(new Uint8Array(await file.arrayBuffer()));return{src:r.imgs[0],iw:r.w*2,ih:r.h*2}}return readImage(file)}
 Object.assign(ACT,{
   async packunlock(){const pass=$('#pk-pass')?.value||'';if(!LOCKEDPACK)return toast('No locked branding found. Open the branding file first.');if(!pass)return toast('Type the passphrase');
-    toast('Unlocking…');try{const o=await packUnlock(LOCKEDPACK,pass);if(BRANDPACK)await kitOut();o.s=LOCKEDPACK.salt;BRANDPACK=o;await kv.set('brandpack',o).catch(()=>{});applyBrand();kitInit();toast(`${o.brand?.name||'College'} branding unlocked on this computer`);openSettings('brand')}catch(e){toast("That passphrase didn't work")}},
+    toast('Unlocking…');try{const o=await packUnlock(LOCKEDPACK,pass);if(BRANDPACK)await kitOut();o.s=LOCKEDPACK.salt;BRANDPACK=o;await kv.set('brandpack',o).catch(()=>{});applyBrand();kitInit();toast(`${o.brand?.name||'Your'} branding unlocked on this computer`);openSettings('brand')}catch(e){toast("That passphrase didn't work")}},
   packfile(){$('#fpack').click()},
   async packforget(){await kitOut();BRANDPACK=null;await kv.del('brandpack').catch(()=>{});applyBrand();fontsChanged();openSettings('brand');toast('Branding locked again on this computer')},
   async packmake(){const a=$('#pk-new').value,b=$('#pk-new2').value;if(a.length<16||new Set(a).size<8)return toast('Use a longer passphrase: at least 16 characters, best as 4 or more words that do not belong together');if(a!==b)return toast("The two passphrases don't match");
@@ -341,19 +341,19 @@ Object.assign(ACT,{
         /* 90 files in a folder: GitHub takes at most 100 at a time */const name='brandfonts'+(Math.floor(files.length/90)+1)+'/'+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('')+'.bin';files.push({name,data:o});return name};
       if(addF)for(const F of Object.values(FONTS)){if(!F.user||F.kit)continue;const ent={family:F.n,files:{}};for(const v of F.v){const buf=UFB[F.f+v];if(buf)ent.files[v]=await lock(buf)}if(Object.keys(ent.files).length){obj.fonts.push(ent);names.push(F.n)}}
       if(old){const k0=await key(old.fontkey,'decrypt'),L=old.fonts.filter(f=>!names.includes(f.family));let n=0,miss=0;for(const f of L){if(n++%8===0)toast(`Locking the fonts again: ${n} of ${L.length}…`);const ent={...f,files:{}};for(const[v,file]of Object.entries(f.files)){const buf=await kitRaw(k0,file,false).catch(()=>null);if(buf)ent.files[v]=await lock(buf);else miss++}if(Object.keys(ent.files).length)obj.fonts.push(ent)}
-        if(miss)return dialog(`<h2>The pack was not made</h2><p>${plural(miss,'font file')} of the old branding could not be found on this site. Open the old branding zip first (Settings, College brand, Open branding file), unlock it, and try again.</p><div class="acts"><button class="pri" data-act="settings:brand">OK</button></div>`)}}
+        if(miss)return dialog(`<h2>The pack was not made</h2><p>${plural(miss,'font file')} of the old branding could not be found on this site. Open the old branding zip first (Settings, Your brand, Open branding file), unlock it, and try again.</p><div class="acts"><button class="pri" data-act="settings:brand">OK</button></div>`)}}
     const p=await packLock(obj,a);
-    if(files.length){files.unshift({name:'branding.json',data:new TextEncoder().encode(JSON.stringify(p))});await offer('college kit.zip',makeZip(files),'zip',true)}
+    if(files.length){files.unshift({name:'branding.json',data:new TextEncoder().encode(JSON.stringify(p))});await offer('brand kit.zip',makeZip(files),'zip',true)}
     else await offer('branding.json',JSON.stringify(p),'json');
-    dialog(`<h2>Branding pack made</h2><p>${files.length?`Unzip <b>college kit.zip</b> and put everything in it next to index.html on your GitHub page: branding.json and the brandfonts folders, one folder at a time. Take any older brandfonts folder off the page.`:`Put <b>branding.json</b> next to index.html on your GitHub page.`} Staff type the passphrase once, and their computer remembers it. Computers that used the old one are asked for the new one.</p><p class="tip">Keep the passphrase private, and write it down somewhere safe. It cannot be found again.</p><div class="acts"><button class="pri" data-act="settings:brand">OK</button></div>`,true)},
+    dialog(`<h2>Branding pack made</h2><p>${files.length?`Unzip <b>brand kit.zip</b> and put everything in it next to index.html on your GitHub page: branding.json and the brandfonts folders, one folder at a time. Take any older brandfonts folder off the page.`:`Put <b>branding.json</b> next to index.html on your GitHub page.`} Staff type the passphrase once, and their computer remembers it. Computers that used the old one are asked for the new one.</p><p class="tip">Keep the passphrase private, and write it down somewhere safe. It cannot be found again.</p><div class="acts"><button class="pri" data-act="settings:brand">OK</button></div>`,true)},
   /* five words picked by chance: far too many to guess */
   async packword(){try{await thesLoad()}catch(e){return toast('Words could not be loaded. Think of five of your own')}const L=Object.keys(THES).filter(w=>/^[a-z]{4,7}$/.test(w)),rnd=()=>{const m=2**32-2**32%L.length,u=new Uint32Array(1);do crypto.getRandomValues(u);while(u[0]>=m);return L[u[0]%L.length]},t=Array.from({length:5},rnd).join(' ');for(const q of['#pk-new','#pk-new2']){const e=$(q);if(e){e.type='text';e.value=t}}toast('Write these words down before you go on')},
   brandimg(k){$('#fbrand').dataset.k=k;$('#fbrand').click()},
   async brandimgclear(k){delete BRANDIMG[k];await kv.set('brandimg',BRANDIMG).catch(()=>{});openSettings('brand')},
-  logo(){const s=logoSrc();if(!s)return dialog(`<h2>No college logo yet</h2><p>Add the logo in Settings, College brand, or unlock the college branding there.</p><div class="acts"><button data-act="close">Close</button><button class="pri" data-act="settings:brand">Open Settings</button></div>`);
-    const im=new Image();im.onload=()=>{const w=120,h=w*im.naturalHeight/im.naturalWidth,p=centerView();addItem(make('image',{x:p.x,y:p.y,w,h,src:s,iw:im.naturalWidth,ih:im.naturalHeight,label:'College logo'}))};im.src=s},
-  letterhead(){const s=letterSrc();if(!s)return dialog(`<h2>No letterhead yet</h2><p>Add the letterhead in Settings, College brand (a picture or PDF of it), or unlock the college branding there.</p><div class="acts"><button data-act="close">Close</button><button class="pri" data-act="settings:brand">Open Settings</button></div>`);
+  logo(){const s=logoSrc();if(!s)return dialog(`<h2>No logo yet</h2><p>Add the logo in Settings, Your brand, or unlock the branding there.</p><div class="acts"><button data-act="close">Close</button><button class="pri" data-act="settings:brand">Open Settings</button></div>`);
+    const im=new Image();im.onload=()=>{const w=120,h=w*im.naturalHeight/im.naturalWidth,p=centerView();addItem(make('image',{x:p.x,y:p.y,w,h,src:s,iw:im.naturalWidth,ih:im.naturalHeight,label:'Logo'}))};im.src=s},
+  letterhead(){const s=letterSrc();if(!s)return dialog(`<h2>No letterhead yet</h2><p>Add the letterhead in Settings, Your brand (a picture or PDF of it), or unlock the branding there.</p><div class="acts"><button data-act="close">Close</button><button class="pri" data-act="settings:brand">Open Settings</button></div>`);
     saveState();const ex=doc.master.items.findIndex(i=>i.label==='Letterhead');if(ex>=0){doc.master.items.splice(ex,1);changed();return toast('Letterhead removed')}
     const im=new Image();im.onload=()=>{doc.master.items.unshift(make('image',{x:0,y:0,w:doc.w,h:doc.h,src:s,iw:im.naturalWidth,ih:im.naturalHeight,fit:'fill',lock:true,wrap:'none',label:'Letterhead'}));changed();toast('Letterhead added behind every page. Click again to take it off.')};im.src=s}
 });
-FPRUN['14-tables']='1.627.0';
+FPRUN['14-tables']='1.629.0';

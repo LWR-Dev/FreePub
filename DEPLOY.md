@@ -2,12 +2,18 @@
 
 1. Make a GitHub repository (for example `freepub`) and upload these and nothing else:
    `index.html`, `sw.js`, `manifest.webmanifest`, `app/`, `lib/`, `fonts/` (the free fonts only), `icons/` and, if you want, `config.json`.
-   Leave out `tests/`. The `freepub-site` zip holds exactly the right files. College branding goes beside them, see "College kit fonts".
+   Leave out `tests/`. If GitHub has put a file called `CNAME` there, keep it: it holds the web address. The `freepub-site` zip holds exactly the right files. Your own branding goes beside them, see "Brand kit fonts".
 2. In the repository go to Settings, Pages, and pick "Deploy from a branch", branch `main`, folder `/ (root)`.
 3. After a minute the app is live at `https://<your-org>.github.io/freepub/`.
 
-## College defaults for everyone (optional)
-Copy `config.example.json` to `config.json` and put in the college colours, fonts,
+## Your own web address (optional)
+In Settings, Pages, type the address under "Custom domain", and add a CNAME record for it in your DNS that points at `<your-org>.github.io`.
+GitHub writes the address into a file called `CNAME` in the repository. Keep that file.
+Work is saved in the browser for each web address. So before the address changes, use Settings > Backups > "Back up everything" on each computer,
+and bring the backup back at the new address. The branding passphrase is typed again there.
+
+## Defaults for everyone (optional)
+Copy `config.example.json` to `config.json` and put in your colours, fonts,
 the GitHub repository for saved work and where problem reports go.
 Never put a token in `config.json`. Anyone can read files on a GitHub page.
 
@@ -33,17 +39,17 @@ can download the locked files and try passphrases for as long as they like. So u
 A pack made before version 1.624 with a short passphrase should be made again (below). Deleting old files is not enough, as the repository keeps old copies:
 delete the repository and make it again.
 
-## College kit fonts
-The locked branding is `branding.json` and the `brandfonts1`, `brandfonts2`... folders next to `index.html`. Staff type the passphrase once in Settings > College brand,
+## Brand kit fonts
+The locked branding is `branding.json` and the `brandfonts1`, `brandfonts2`... folders next to `index.html`. Staff type the passphrase once in Settings > Your brand,
 and only download a font the first time they use it.
 To change the passphrase or add fonts: unlock the branding (or choose the old branding zip with "Open branding file"), add any new fonts in Settings > Your fonts,
-then make a new pack in Settings > College brand. Every font gets a new lock. Unzip `college kit.zip`, upload `branding.json` and each folder, and take the older
+then make a new pack in Settings > Your brand. Every font gets a new lock. Unzip `brand kit.zip`, upload `branding.json` and each folder, and take the older
 branding folders off. Computers that used the old passphrase are asked for the new one.
 
 ## App icon and installing
 - `icons/` holds the site icon, app icons and the link preview picture (`social.jpg`).
 - `manifest.webmanifest` lets staff install FreePub as an app (Settings > General > Install FreePub as an app). Once installed, .pub and PDF files can be opened from File Explorer with "Open with → FreePub".
-- The link preview picture address in `index.html` points at https://lwr-dev.github.io/FreePub/. Change it if the site moves.
+- The link preview picture address in `index.html` points at https://freepub.lwr.fyi/. Change it if the site moves.
 
 ## Working without internet
 `sw.js` must sit next to `index.html`. After the first visit each computer keeps a copy of FreePub, so it opens with no internet. With internet it always asks the site for the newest version first. When you upload a new version, anyone with FreePub open sees "FreePub ... is ready. Update now".

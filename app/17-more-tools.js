@@ -316,7 +316,7 @@ Object.assign(ACT,{
 /* ---------- table designs ---------- */
 const mixW=(h,k)=>{const c=hexRgbA(h);return'#'+c.map(v=>Math.round(v+(255-v)*k).toString(16).padStart(2,'0')).join('')};
 const hexRgbA=h=>{h=String(h||'#000').replace('#','');if(h.length===3)h=[...h].map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)||0)};
-const TDES=[['Simple grid',{head:true,headFill:'#ffffff',headColor:'#111111',band:'',stroke:'#111111',fill:''}],['College',B=>({head:true,headFill:B.primary,headColor:'#ffffff',band:mixW(B.primary,.88),stroke:mixW(B.primary,.4),fill:''})],
+const TDES=[['Simple grid',{head:true,headFill:'#ffffff',headColor:'#111111',band:'',stroke:'#111111',fill:''}],['Brand',B=>({head:true,headFill:B.primary,headColor:'#ffffff',band:mixW(B.primary,.88),stroke:mixW(B.primary,.4),fill:''})],
   ['Light lines',{head:true,headFill:'#eef1f0',headColor:'#111111',band:'#f7f8f8',stroke:'#c9cfcc',fill:''}],['Dark heading',{head:true,headFill:'#262626',headColor:'#ffffff',band:'#f1f1f1',stroke:'#8a8a8a',fill:''}],
   ['Blue',{head:true,headFill:'#1f5fa8',headColor:'#ffffff',band:'#e8f0fa',stroke:'#9db8d9',fill:''}],['Warm',{head:true,headFill:'#b5552b',headColor:'#ffffff',band:'#fbeee6',stroke:'#e2b9a3',fill:''}],
   ['Soft green',{head:true,headFill:'#dff5ea',headColor:'#111111',band:'#f3faf6',stroke:'#9fcfb6',fill:''}],['Form boxes',{head:false,band:'',stroke:'#111111',fill:''}]];
@@ -382,7 +382,7 @@ function colNeeds(t){const P_=cellPad(t),need=Array(t.cols).fill(18),span=new Se
 /* double-click a line in a table: the column before it, or the row above it, fits its words */
 function lineFit(t,ax,i){saveState();const G=cellFields(t),w0=t.w,h0=t.h;if(ax==='c'){const W=t.colW.map(f=>f*t.w),m=marginBox(),max=Math.max(40,Math.min(m.x+m.w,doc.w)-t.x-(t.w-W[i]));W[i]=Math.min(colNeeds(t)[i],Math.max(max,W[i]));t.w=W.reduce((a,b)=>a+b,0);t.colW=W.map(w=>w/t.w)}else{const H=rowHs(t).slice();let n=0;for(let c=0;c<t.cols;c++)if(!mergeAt(t,i,c))n=Math.max(n,cellNeed(t,i,c));H[i]=Math.max(12,n||(+t.size||10)*1.5);t.h=H.reduce((a,b)=>a+b,0);t.rowH=H.map(h=>h/t.h)}stay(t,w0,h0);putFields(t,G);changed();if(ax==='c')for(let r=0;r<t.rows;r++)growCell(t,r,i)}
 {let L=null;/* the lines are drawn again at the first click, so two clicks are counted here */pg.addEventListener('pointermove',e=>{if(L&&e.buttons&&Math.hypot(e.clientX-L.x,e.clientY-L.y)>3)L=null},true);pg.addEventListener('pointerdown',e=>{const l=e.button===0&&e.target.closest?.('[data-tl]'),t=selItems()[0];if(!l||t?.type!=='table'||t.lock||fillMode){L=null;return}const k=t.id+l.dataset.tl,n=performance.now(),two=L&&L.k===k&&n-L.n<450&&Math.hypot(e.clientX-L.x,e.clientY-L.y)<5;L=two?null:{k,n,x:e.clientX,y:e.clientY};if(!two)return;e.preventDefault();e.stopImmediatePropagation();const[ax,i]=l.dataset.tl.split(',');lineFit(t,ax,+i)},true)}
-FPRUN['17-more-tools']='1.627.0';
+FPRUN['17-more-tools']='1.629.0';
 
 /* cells of a table with box signs or writing lines in them, as text boxes of their own: "Make this form fillable" reads them like other words */
 const SIGNC=/[☐□❑❏❐❒]/;

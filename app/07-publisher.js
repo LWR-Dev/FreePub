@@ -373,4 +373,4 @@ function viewMenu(I,CS){const V=(k,l)=>I('view:'+k,`<span class="ctick">${view[k
 ws.addEventListener('contextmenu',e=>{if(fillMode||e.defaultPrevented||e.target.closest('#pg')||e.target.closest('button,input,select'))return;e.preventDefault();if(editing)finishEdit();sel=[];tsel=null;renderSel();renderProps();syncRibbon();status();
   const I=(a,l,k)=>`<button data-act="${a}" role="menuitem">${l}${k?`<small>${k}</small>`:''}</button>`,CS=(l,b)=>`<button class="csub" type="button" role="menuitem" aria-expanded="false">${l}<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 2 4 4-4 4"/></svg></button><div class="csubm" hidden>${b}</div>`;
   ctx.innerHTML=I('paste','Paste','Ctrl+V')+I('all','Select all','Ctrl+A')+'<hr>'+viewMenu(I,CS);ctx.hidden=false;const r=ctx.getBoundingClientRect();ctx.style.left=Math.min(e.clientX,innerWidth-r.width-6)+'px';ctx.style.top=Math.min(e.clientY,innerHeight-r.height-6)+'px'});
-FPRUN['07-publisher']='1.627.0';
+FPRUN['07-publisher']='1.629.0';

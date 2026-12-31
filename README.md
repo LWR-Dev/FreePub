@@ -2,7 +2,7 @@
 
 A free web app for designing, filling and printing forms and publications, in the style of Microsoft Publisher.
 
-**[Open FreePub](https://lwr-dev.github.io/FreePub/)**
+**[Open FreePub](https://freepub.lwr.fyi/)**
 
 - Opens old Publisher (.pub) files so you can edit them.
 - Saves fillable PDFs.
